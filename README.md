@@ -50,6 +50,18 @@ On first run, choose how to obtain the Org Standard:
   change". Payload that runs on arrival (CI, hooks, skills) is approved
   separately from documentation.
 
+### Review a plan or update
+
+Use the [state table](skills/project-scaffold/references/update.md) for existing
+projects. Missing history calls for a limited comparison. Confirm reconnection
+or marker repair explicitly and preserve local exceptions. Review plans in chat
+using stable item IDs. Approve a subset if desired. Separately approve removal
+or migration, runnable files, and publication (including push and PR). Revisit
+material changes. Each receiving skill needs its own approval.
+See the [update example](skills/project-scaffold/assets/examples/update-plan.md),
+[audit report](skills/project-scaffold-audit/assets/examples/audit-report.md)
+and [Starter plan](skills/project-scaffold-maintain/assets/examples/promotion-plan.md).
+
 ### project-scaffold-audit — grow the Org Standard
 
 What every run may read is fixed up front: root `AGENTS.md` / `README.md` /
@@ -80,11 +92,11 @@ Each audit:
    - `Needs-decision` — not enough evidence to decide.
 3. Write a report with a fixed header — both baselines, the inspected scope,
    coverage limits, and per-bucket counts — so reports from many projects stay
-   comparable. It goes to the project's untracked working-artifact location and
-   changes nothing else.
+   comparable. By default it goes to the project's untracked working-artifact
+   location. Request chat-only delivery to avoid writing a report.
 4. Identify each proposal's change target. Reflect only approved Org Standard
    changes there: a branch and commit for Git-managed standards, followed by a
-   PR when a supported remote is configured; otherwise a local diff report.
+   PR when a supported remote is configured and publication approved; otherwise a local diff report.
    Non-Git standards receive a direct edit. Hand Project-side cleanup to
    `project-scaffold` for its change plan and approval flow.
 
