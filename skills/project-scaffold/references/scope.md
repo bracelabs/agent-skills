@@ -87,42 +87,62 @@ claim a complete migration review.
 
 ## Resolving a standard version
 
-The marker names the applied version; resolve it before scanning.
+Resolve the selected Standard even on first use. Independently resolve any
+marker baseline before scanning. Confirm identity and payload prefix (repository
+root or `scaffold/`) for each. Ask if ambiguous. Never infer a replacement
+source from a broken connection. Project write approval does not grant
+Standard writes or network access.
 
-First reach the source, then resolve the ref. Both steps can fail, and every
-failure limits what can be compared. Use a confirmed current Standard where
-available. Never infer a replacement source from a broken connection.
+Choose access before running Git. None of these reads requires `gh`.
+
+- **Read-only** (including a restricted Standard during application): set
+  `GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0` before Git commands. Never fetch,
+  clone, checkout, switch, update refs or populate caches. Use existing objects
+  in a verified matching repository, an authorized GET on the confirmed host,
+  or a supplied snapshot with verified identity, version and scope. For GET, pin the
+  requested ref to a verified commit and traverse trees and scoped blobs
+  in memory at that commit. Reject truncated or ambiguous results. For
+  read-only audits follow the
+  [audit procedure](../../project-scaffold-audit/references/analysis.md#read-only-audit).
+  Keep authentication in the approved client, out of URLs, output and logs.
+- **Ordinary Git**: for a remote, when permitted, fetch in a verified matching
+  clone or clone without checkout under
+  `$PROJECT_SCAFFOLD_HOME/.cache/<sanitized-remote>/`. Use the resolved objects,
+  never the cache working tree. A local directory needs no network refresh.
+
+For a local Git snapshot verify the full commit (e.g. `git rev-parse --verify <SHA>^{commit}`),
+inspect trees one level at a time with `git ls-tree` and read regular blobs
+with `git show <SHA>:<path>` from the repository root. Read the prefix's
+config first, then only permitted payload at that same commit. Validate the
+scope union before opening listed files. For a selected local working tree
+follow [dirty Standard rules](#applying-from-a-dirty-standard). For a confirmed
+non-Git directory use its on-disk config and payload with timestamp and
+inexact provenance. A Git access failure does not establish non-Git status.
+
+A verified requested pin is usable even when remote freshness is unknown.
+Report that limit. Never substitute a tracking ref or local snapshot for a
+requested remote latest. If the selected version, config or required content
+cannot be verified, report the gap and defer application until resolved or
+another verified version is explicitly chosen. Only confirmed config absence
+means default scope. Missing objects, denied reads and incomplete listings
+cannot prove absence.
+
+For the applied baseline use this table where a confirmed current version
+is available for fallback. Otherwise report only what could be verified.
 
 | Source | `scaffoldRef` | Read the applied version from | Report as |
 | --- | --- | --- | --- |
 | Reached, Git-managed | Inexact SHA | current payload and retained scope, commit only as supporting evidence | applied content unknown |
-| Reached, Git-managed | Exact SHA, resolvable there | `git show <SHA>:<prefix>` | that SHA |
-| Reached, Git-managed | SHA not resolvable there — rebased, force-pushed, or pruned | current payload | baseline "current"; the applied SHA no longer exists |
-| Reached, Git-managed | timestamp — the standard had no commit when applied | current payload | baseline "current"; the applied version was never committed |
+| Reached, Git-managed | Exact SHA, resolvable there | pinned tree and blobs as above | that SHA |
+| Reached, Git-managed | SHA unavailable through permitted reads | current payload | baseline "current"; applied SHA unavailable, report reason if known |
+| Reached, Git-managed | timestamp | current payload | baseline "current"; historical content unknown |
 | Reached, not Git-managed | timestamp | current on-disk payload | baseline "current" |
 | Unreachable — remote down or unauthorized, local path gone | any | no applied payload | coverage gap, known scope only |
 | Marker absent or unreadable | — | current standard | baseline "current"; origin of a difference cannot be established |
 
-Reaching the source: a local `scaffoldSource` is the standard directory itself. A
-remote in a read-only audit follows the
-[read-only procedure](../../project-scaffold-audit/references/analysis.md#read-only-audit)
-instead of the clone, fetch and cache instructions here. For other runs,
-use a local clone of that remote if one exists — `git fetch` it
-first — else from a fresh clone under
-`$PROJECT_SCAFFOLD_HOME/.cache/<sanitized-remote>/`.
-
-`<prefix>` is the payload directory relative to the repository: the repo root
-when it holds the standard, or `scaffold/` when the parent is the repository.
-Ask which is intended if both are plausible.
-
 Falling back to "current" is never silent: name the reason in the report's
 coverage limits, and treat differences as Needs-decision where the missing
 applied version is what would have settled their origin.
-
-A config absent at a successfully resolved version means default scope — that is
-a resolved answer, not a failed lookup. A cache clone is read-only for
-comparison: fetch it, read versions with `git show`, and never rely on whichever
-branch happens to be checked out.
 
 If the marker exists but is not valid JSON, or `scaffoldSource` / `scaffoldRef`
 is missing or malformed, treat it as unreadable: report the file and the problem,

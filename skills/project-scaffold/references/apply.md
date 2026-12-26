@@ -14,11 +14,11 @@ Validate the scaffold source and report any failure instead of applying:
 - ignore rules and operational instructions agree on the organization's chosen
   temporary-artifact boundary (the Starter uses an anchored `/tmp/` rule)
 - internal Markdown links resolve in the mapped project layout
-- on re-application, the applied version and its scope resolve as described in
+- verify the selected version and scope on every run and resolve any applied baseline per
   [scope.md](scope.md#resolving-a-standard-version); report
   unavailable history as a coverage limit, not as a failure of the new source
-- the standard's working tree is clean, or the plan will carry the dirty-standard
-  notice and record `scaffoldRefExact: false`
+- for a dirty working-tree application, include the notice in the plan and
+  record `scaffoldRefExact: false`
 
 Use the [rename map](org-standard.md#rename-map-applies-to-every-scaffold-source).
 Validate links against mapped paths without opening excluded targets. Reject
