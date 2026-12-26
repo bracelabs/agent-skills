@@ -6,14 +6,17 @@ of truth and the scanned sources are no longer consulted on every run.
 
 ## Sources
 
-Ask the user which to scan. Typical:
+Before scanning, confirm the sibling [analysis method](../../project-scaffold-audit/references/analysis.md)
+is available. If missing, stop Bootstrap and offer the Built-in Starter.
+Confirm the sources to scan, for example
 
 - one or more existing projects held up as good examples
 - standalone `AGENTS.md` / `agents.md` files
 - a `docs/` tree from a reference project
 - an engineering handbook or development guidelines document
 
-Record the resolved list, and the absolute workspace path they sit under, in
+Include the resolved sources and absolute workspace path in the setup plan.
+Only after approval record them in
 `$PROJECT_SCAFFOLD_HOME/bootstrap-sources.md` so a later re-bootstrap is
 reproducible.
 
@@ -40,7 +43,7 @@ Use the analysis method in
 [../../project-scaffold-audit/references/analysis.md](../../project-scaffold-audit/references/analysis.md):
 scan each source, diff against the Built-in Starter, and classify. For Bootstrap,
 treat conventions seen across multiple sources, or explicitly endorsed by the
-user, as the Org Standard baseline; keep single-source domain rules out unless asked.
+user, as the Org Standard baseline; exclude unsupported single-source practices and keep product details local.
 
 Present the synthesized Org Standard — structure, operational rules, ignore
 payload, templates, and any `scaffold.config.json` scope — for approval before
@@ -48,5 +51,7 @@ writing `scaffold/`. Preserve template source names according to the rename map;
 do not pre-render them as project files. Then follow the git follow-up in
 [org-standard.md](org-standard.md).
 
-Requires the `project-scaffold-audit` skill installed. If it is absent, tell the
-user and offer pattern 1 (Built-in Starter) instead.
+Use the [audit report](../../project-scaffold-audit/references/report.md) for
+classification and coverage in the setup plan. Identify each source and the
+Starter version used. Do not invent a project marker or write reports into
+reference projects. Keep the source list local unless sharing is approved.
