@@ -4,7 +4,10 @@ Use inline in chat. Repeat rows per ID and omit unused optional sections.
 
 ## Deliverable
 
-<Project branch and commit, Standard applied and current refs, baseline, report path or chat only, coverage and counts>
+<Project branch and commit, Standard applied and current refs, baseline, report path or chat only, coverage>
+
+<Per report and combined: Local, Promote, Remove-Migrate, Needs-decision,
+subtotal or total, Global flags within Promote, separately incorporated>
 
 ## Decisions and routes
 
@@ -12,7 +15,7 @@ Use inline in chat. Repeat rows per ID and omit unused optional sections.
 
 ## Verification
 
-<report checks, diff, failures and remaining steps>
+<count checker outcome, report checks, diff, failures and remaining steps>
 
 ## Git handoff (optional)
 

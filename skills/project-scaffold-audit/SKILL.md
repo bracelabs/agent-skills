@@ -31,7 +31,9 @@ include the [result](assets/templates/result.md). See the [example](assets/examp
 3. Use [report rules](references/report.md) for storage, counts and evidence.
    Assign each finding one ID, bucket (Local, Promote, Remove-Migrate or
    Needs-decision) and target. Flag Global Promote candidates within Promote.
-   Verify coverage, counts and already-incorporated items before delivery.
+   Verify coverage and [reconcile counts](references/report.md#verify-before-handoff)
+   with the bundled checker before saving or sending any report or summary.
+   Correct discrepancies against the rows and rerun before finalizing.
 4. Stop at the report by default. Use [handoff](references/handoff.md) to route
    Project items to `project-scaffold` and flagged candidates to
    `project-scaffold-maintain`. Never edit Project content or Starter here.

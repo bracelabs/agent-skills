@@ -45,6 +45,8 @@ The nomination rests on independent reuse evidence.
 | F01 | Promote | Org Standard | docs/AGENTS.md asks for a superseding decision link, also seen in the Reed audit | Decision records | Trace revisions | Older records lack links | Add an optional successor link to the decision template | yes |
 | F02 | Local | none | handbook/AGENTS.md reserves /scratch/ for local exports per .gitignore | Exports | Keeps artifacts local | Moving breaks export jobs | Keep | no |
 
+Subtotal: 2
+
 ## Handoffs
 
 F01 awaits Standard review. Send the flag for separate Starter evaluation.

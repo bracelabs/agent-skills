@@ -97,6 +97,8 @@ Each audit:
    file outside both repositories, or choose chat only. Read-only audits pin
    GitHub Standard refs via the API without fetching or switching branches.
    If Project writes are barred, delivery defaults to chat.
+   Before delivery, [check IDs and counts](skills/project-scaffold-audit/references/report.md#verify-before-handoff)
+   per report and across projects using Python 3 (standard library only) via stdin.
 4. Identify each proposal's change target. Reflect only approved Org Standard
    changes there: a branch and commit for Git-managed standards, followed by a
    PR when a supported remote is configured and publication approved; otherwise a local diff report.

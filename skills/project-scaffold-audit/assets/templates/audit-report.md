@@ -45,6 +45,8 @@ Repeat rows with stable IDs. Omit empty optional sections.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <ID> | <bucket> | <target> | <path and rule> | <affected area> | <value> | <risk> | <edit or question> | <yes/no> |
 
+Subtotal: <sum of the four buckets, excluding already incorporated>
+
 ## Already incorporated (optional)
 
 <ID, evidence, target none>

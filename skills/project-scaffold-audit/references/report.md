@@ -122,3 +122,50 @@ Count Global Promote flags within Promote and count already-incorporated items
 separately. Check unique IDs and targets, list missing paths apart from inspected
 ones and name each path's scope source in the body. Record decisions and
 [handoff](handoff.md) outcomes outside the header. Omit empty optional prose.
+
+Before saving or sending, run [check_counts.py](../scripts/check_counts.py)
+locally with Python 3 (standard library only). Use the installed skill's
+absolute script path and pipe JSON directly to stdin, including for chat.
+Keep the input in memory. Use local aliases and IDs only, without paths,
+evidence or private names. Never upload the input or create scratch files.
+
+1. Include every report once under a distinct alias. Copy each detail row's
+   ID, exact bucket and Global flag in order into `rows`. List separately
+   incorporated IDs in `incorporated`. Use empty arrays for zero rows.
+   IDs must be unique across both lists within a report. Assign missing
+   legacy IDs in memory without rewriting the original.
+2. Copy all six proposed v1 `findings` fields verbatim and the proposed body
+   `subtotal` for each report. Supply the proposed session `summary` with the
+   same six fields summed across reports plus `total`, even for one report.
+   Subtotals and the combined total count only the four buckets.
+3. Run `python3 -I -B /absolute/path/to/project-scaffold-audit/scripts/check_counts.py`
+   with that input. For the [Fern example](../assets/examples/audit-report.md):
+
+```json
+{
+  "reports": {
+    "Fern": {
+      "rows": [["F01", "Promote", "yes"], ["F02", "Local", "no"]],
+      "incorporated": [],
+      "findings": {
+        "local": 1, "promote": 1, "removeMigrate": 0, "needsDecision": 0,
+        "globalPromoteCandidates": 1, "alreadyIncorporated": 0
+      },
+      "subtotal": 2
+    }
+  },
+  "summary": {
+    "local": 1, "promote": 1, "removeMigrate": 0, "needsDecision": 0,
+    "globalPromoteCandidates": 1, "alreadyIncorporated": 0, "total": 2
+  }
+}
+```
+
+4. On error, withhold final output. Compare the projection with every source
+   row, correct IDs, flags or counts at the source and rerun the whole batch.
+   If blocked, report the unverified status and reason. On success (exit 0),
+   use the returned counts for the headers, body subtotals and [session
+   summary](../assets/examples/result.md). Show each report and a combined
+   row for multiple reports. Check the final text against the verified values
+   and rerun after edits. The checker sees only the projection, so also
+   confirm no reports or rows were omitted or copied twice.
