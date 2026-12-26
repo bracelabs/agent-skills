@@ -5,7 +5,9 @@ collected over months, can be compared without re-reading each one.
 
 ## Where it goes
 
-Write the report to the project's own untracked working-artifact location — for
+Use the [template](../assets/templates/audit-report.md) and [fictional example](../assets/examples/audit-report.md).
+For an explicit chat-only request deliver the same report inline without writes.
+Otherwise write the report to the project's own untracked working-artifact location — for
 the Built-in Starter convention, `tmp/project-scaffold-audit/`, named
 `<YYYY-MM-DD>-audit.md`. Follow the project's own convention when it differs.
 
@@ -15,6 +17,7 @@ untracked unless the organization decides otherwise — audit findings quote
 internal operating conventions, which do not belong in a repository shared with
 a customer by default.
 
+Avoid overwriting earlier reports. Choose a unique suffix on collision.
 If the project has no untracked working-artifact location, or the natural one is
 tracked, say so and ask where to write instead. Also report the findings in the
 session; the file is a record, not a substitute for the conversation.
@@ -75,6 +78,7 @@ One row per finding:
 
 | Field | Content |
 | --- | --- |
+| ID | Stable within the report, e.g. `F01`. Use report identity plus ID across reports. |
 | Bucket | `Local` / `Promote` / `Remove-Migrate` / `Needs-decision` |
 | Change target | `Project`, `Org Standard`, or `none` |
 | Evidence | Exact file paths, and the rule or structure at issue |
@@ -100,3 +104,11 @@ Promote candidate**. That is a flag on the row, not a fifth bucket, and it is
   available migrations rather than as violations.
 - Conflicts between a project change and a current-standard change, explained
   before any recommendation.
+
+## Verify before handoff
+
+Keep the header fields and types unchanged. Recount each bucket once per row.
+Count Global Promote flags within Promote and count already-incorporated items
+separately. Check unique IDs and targets, list missing paths apart from inspected
+ones and name each path's scope source in the body. Record decisions and
+[handoff](handoff.md) outcomes outside the header. Omit empty optional prose.

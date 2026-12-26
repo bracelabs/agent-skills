@@ -3,6 +3,36 @@
 Shared method used by `project-scaffold-audit` (Project → Org Standard) and by
 `project-scaffold` Bootstrap (existing assets → Org Standard).
 
+## Resolve the comparison baseline for audit only
+
+1. Locate the Org Standard. Flag unreadable markers and leave them intact.
+   Prefer the project's valid `.project-scaffold.json`
+   `scaffoldSource`; otherwise `$PROJECT_SCAFFOLD_HOME/scaffold/`, else
+   `~/.config/agent-skills/project-scaffold/scaffold/`.
+2. Resolve the **applied** version and the payload prefix with
+   [the resolution table](../../project-scaffold/references/scope.md#resolving-a-standard-version).
+   That table also covers a missing or unreadable marker, an unresolvable ref,
+   and an unreachable remote.
+3. Resolve the **current** version: the explicitly selected branch/ref, else the
+   remote default branch after fetch for a remote source, else the on-disk
+   content for a local source. Record its SHA and any uncommitted changes, or a
+   timestamp for a non-Git source. Do not switch branches or discard edits to
+   read a version.
+4. If the Org Standard's identity is still ambiguous — no marker and more than
+   one plausible standard — ask the user before proceeding.
+
+Compare findings against the current version before proposing anything. If the
+current version cannot be read, report the proposals as provisional and reflect
+nothing.
+
+Note whether the audited project is a Git worktree. If it is not, report file
+comparisons without claiming Git status or history.
+
+For Bootstrap, skip audit baseline selection and use the Starter. For audit,
+check identity before contacting a source. If no baseline can be read, report
+the blocker without inventing a comparison. If only applied is available,
+give provisional notes and defer a comparable report until current is known.
+
 ## 1. Scan
 
 Read only what
@@ -70,7 +100,7 @@ the conflict before recommending a change. Differences alone are not violations.
 | --- | --- |
 | **Local** | Explained by the target's stack, domain, or delivery model. |
 | **Promote** | Durable, technology-neutral, and plausibly reusable in other projects; a candidate for the Org Standard. |
-| **Remove / Migrate** | Outdated, duplicated, or contradicts the current standard. |
+| **Remove-Migrate** | Outdated, duplicated, or contradicts the current standard. |
 | **Needs-decision** | Cannot tell whether it is intentional; name the evidence that would settle it. |
 
 For audit, a convention observed in one project may be a Promote candidate without
@@ -84,7 +114,7 @@ seen in only one source stays out unless the user endorses it.
 
 ## 4. Report
 
-Follow [report.md](report.md): fixed header, one row per finding with its change
+For audit follow [report.md](report.md) with its fixed header, one row per finding with its change
 target, already-incorporated items listed separately, and Global Promote
 candidates flagged. Bootstrap has no marker to record, but reports the same
 scope, coverage limits, and per-bucket counts.
