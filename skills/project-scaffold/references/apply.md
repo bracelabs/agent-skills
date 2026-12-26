@@ -6,6 +6,9 @@ Validate the scaffold source and report any failure instead of applying:
 
 - payload paths resolve through the rename map without duplicate destinations;
   exclude root scaffold metadata before mapping
+- reject the entire plan before writing anything if any normalized payload
+  destination conflicts with the reserved root `.project-scaffold.json`,
+  including filesystem aliases and paths requiring it to be a directory
 - `scaffold.config.json`, if present, satisfies
   [the config rules](scope.md#operationalfiles)
 - ignore rules and operational instructions agree on the organization's chosen

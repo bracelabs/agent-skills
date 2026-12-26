@@ -10,7 +10,7 @@ A01 merge docs/AGENTS.md from the same Standard path. Put durable decisions in d
 
 ## Marker
 
-A02 create .project-scaffold.json for Birch, local-only source and timestamp above, exact true, no retained paths. Requires A01.
+A02 create .project-scaffold.json for Birch, local-only source and timestamp above, exact false, no retained paths. Requires A01.
 
 ## Exceptions and approvals
 

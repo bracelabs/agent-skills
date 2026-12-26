@@ -41,7 +41,11 @@ Org Standard, `project-scaffold` does not copy the source verbatim:
 | `AGENTS.md.tmpl` | `AGENTS.md` |
 | `README.md.tmpl` | `README.md` |
 | `gitignore` (no dot) | `.gitignore` |
-| everything else | same relative path |
+| everything else | same relative path, subject to the reservation below |
+
+Reserve the Project root `.project-scaffold.json` exclusively for the marker
+writer. Reject any payload mapping there, including a same-named source file
+or a path alias, before any writes. Never silently skip the collision.
 
 **Not copied** — these are scaffold-repo metadata, never payload: `.git/`, the
 root `scaffold.config.json`, the scaffold's root `README.md`, and its root

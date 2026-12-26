@@ -10,8 +10,8 @@ row, then handle local exceptions for every update.
 | Source moved, unreachable or different from requested identity | Reconnect. Confirm name, prior and proposed source, payload prefix and ref. | Distinguish a move from switching standards. Show marker changes and coverage gaps. Never silently substitute the local default. |
 | Valid marker, missing commit, timestamp or inexact ref | Update with limited history per [resolution table](scope.md#resolving-a-standard-version). | Identify uncertain differences and request decisions on affected items. |
 | Valid resolvable marker | Update even at the same ref. | Compare applied, selected and local content. |
+| Missing marker and confirmed first use (including a confirmed new empty target) | [First application](initial-apply.md) | Preserve existing work. |
 | Missing marker, prior use known or uncertain | Recover history from user-confirmed evidence or plan a limited update against current only. | Ask about identity and missing history. Obtain explicit approval for reconstruction with known provenance. |
-| Empty new target or confirmed first use without marker | [First application](initial-apply.md) | Preserve existing work. |
 
 For a damaged marker and a changed source, resolve both decisions. Verify a
 reconnection against a confirmed remote or local path and the old commit where
