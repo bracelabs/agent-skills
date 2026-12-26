@@ -41,7 +41,11 @@ Org Standard, `project-scaffold` does not copy the source verbatim:
 | `AGENTS.md.tmpl` | `AGENTS.md` |
 | `README.md.tmpl` | `README.md` |
 | `gitignore` (no dot) | `.gitignore` |
-| everything else | same relative path |
+| everything else | same relative path, subject to the reservation below |
+
+Reserve the Project root `.project-scaffold.json` exclusively for the marker
+writer. Reject any payload mapping there, including a same-named source file
+or a path alias, before any writes. Never silently skip the collision.
 
 **Not copied** — these are scaffold-repo metadata, never payload: `.git/`, the
 root `scaffold.config.json`, the scaffold's root `README.md`, and its root
@@ -65,6 +69,14 @@ that approved separately from documentation changes. Never apply it silently as
 part of "everything else" in the rename map.
 
 ## Creating it — three patterns
+
+Use the requested pattern or offer the three choices below. Inspect the
+destination before planning. Preserve existing content and resolve conflicting
+standards with the user. For creation, show the proposed tree and rules in the
+[setup plan](../assets/templates/setup-plan.md), including companion files.
+Run [source checks](apply.md#preflight) on the proposed layout. Write only
+approved items, then verify source names, mapped paths and operating rules.
+Using an existing source alone requires no initialization or copy.
 
 ### 1. Built-in Starter
 
@@ -91,11 +103,47 @@ After the `scaffold/` content is approved, offer — do not assume:
 1. `git init` in `$PROJECT_SCAFFOLD_HOME/scaffold/` (or the parent directory, if
    the user wants the companion files tracked too), an initial commit, and a
    `.gitignore` if needed.
-2. If the user wants a remote: create it with
+2. If creation and push are both approved for a private remote, use
    `gh repo create <name> --private --source=<scaffold dir> --remote=origin --push`.
-   Ask for the name and visibility; default to `--private`. Never create a remote
-   or push without explicit approval.
+   Confirm name and visibility first (suggest private). Check tracked files
+   for internal source lists and sensitive material before sharing. Never
+   create a remote or push without explicit approval.
 
 A remote is also what lets a Project marker name the standard portably, so
 prefer it for any standard shared beyond one machine. "Not git-managed" is still
 valid — audit then compares against the on-disk `scaffold/` directly.
+
+## Built-in Starter shape
+
+`starter/` provides a generic application skeleton. Treat it as a pattern, not a
+mandatory structure — the Org Standard and the target project's own rules win.
+
+```
+AGENTS.md            # from starter/AGENTS.md.tmpl
+README.md            # from starter/README.md.tmpl
+.gitignore           # from starter/gitignore; must keep an anchored /tmp/ rule
+tmp/                 # ignored; created only when temporary work is needed
+docs/
+├── README.md
+├── AGENTS.md         # how to use docs/ — directory roles, workflow, checklist
+├── 00_templates/    # reusable document templates (requirements, spec, decision-record, discussion)
+├── 01_product/      # purpose, users, value
+├── 02_requirements/ # functional/non-functional requirements, acceptance criteria
+├── 03_spec/         # architecture, data, APIs, operations
+├── 04_decisions/    # decision records: context, decision, rationale, rejected options
+├── 05_discussions/  # unresolved questions and research
+└── 06_execution/    # delivery plans, QA, releases, operations
+```
+
+`docs/AGENTS.md` carries the rules for using those directories, which keeps them
+in the default read scope without listing the product-bearing files inside them.
+
+## Temporary working files
+
+Follow the target project's existing rules for working artifacts during the run.
+The Starter defaults to `tmp/<work-item>/`, an anchored `/tmp/` ignore rule, and
+`docs/` for durable documentation. It excludes `docs/tmp/` and system `/tmp/`
+for shared repo artifacts. An Org Standard may choose other locations and place
+its instructions in other operational files. Preserve those choices; include any
+boundary changes in the approved plan. Create untracked working directories only
+when needed, without placeholders.

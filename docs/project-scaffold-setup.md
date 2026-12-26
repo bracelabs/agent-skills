@@ -36,6 +36,12 @@ source conventions, compatibility effects, and intentional exceptions. The rule
 above keeps the initial response concise; it does not remove the approval
 boundary.
 
+Use templates inline in chat. Keep item IDs stable through decisions and
+results. Approve independent subsets by ID. Obtain separate decisions for
+removal or migration, runnable payload and publication (including push and PR).
+Reconfirm material changes. Pass evidence and IDs between skills and obtain
+fresh approval at the destination.
+
 ## 1. Install the skills
 
 Install `project-scaffold` to create and apply an Org Standard, and
@@ -43,7 +49,7 @@ Install `project-scaffold` to create and apply an Org Standard, and
 Standard. **Install both.** They share one definition of the read boundary and
 one marker contract, each held in the other skill's files: audit reads the scope
 contract from `project-scaffold`, and `project-scaffold` Bootstrap reads the
-analysis method from audit. Either one alone will stop rather than guess.
+analysis method from audit. Audit needs its sibling for every scan. Starter setup and ordinary application can run without audit.
 
 ```sh
 gh skill install bracelabs/agent-skills project-scaffold
@@ -142,9 +148,12 @@ stack or domain rules remain local.
 
 ## 3. Use the Org Standard in a project
 
-Once the Org Standard is approved, `project-scaffold` supports two project
-modes. In either mode, it proposes a plan first and changes only what you
-approve.
+Use the [state table](../skills/project-scaffold/references/update.md) before
+choosing an [initial plan](../skills/project-scaffold/assets/templates/apply-plan.md)
+or [update plan](../skills/project-scaffold/assets/templates/update-plan.md).
+A missing marker alone does not establish first use. Limit comparisons when
+history is unavailable. Confirm any reconnection or marker repair explicitly.
+Preserve local choices and old inspection paths.
 
 ### Create a new project structure
 
@@ -199,7 +208,7 @@ several observed uses, not from one initial Bootstrap alone.
 
 ```text
 Use $project-scaffold-audit to compare this project with its applied Org
-Standard. Do not change anything. Inspect only the root AGENTS.md, README.md,
+Standard. Write only the requested report. Inspect only the root AGENTS.md, README.md,
 .gitignore, docs/README.md, docs/AGENTS.md, docs/00_templates/, and shallow
 directory structure, plus validated operational paths from the applied and
 current standard configs and the marker's retainedOperationalFiles.
@@ -222,7 +231,7 @@ Project, Org Standard, or none. Hand Project-side cleanup to `project-scaffold`
 for its change plan and approval flow. Split proposals affecting both targets.
 Approve individual `Promote` or `Remove-Migrate` items targeting the Org Standard
 before changing it. For a Git-managed Org Standard, make the minimal change on a
-branch and commit it. With a configured GitHub remote, push and open a PR. Without
+branch and commit it. With a configured GitHub remote and publication approval, push and open a PR. Without
 a remote supported by the available PR tooling, finish locally with the branch,
 commit, and diff; do not create a remote or push as a workaround. An access or
 network failure on a supported remote leaves the PR handoff incomplete and must
@@ -242,10 +251,13 @@ without a new Promote proposal.
 The report is the deliverable. It carries a fixed header — both baseline
 identities, whether the applied ref was exact, the inspected scope, coverage
 limits, and per-bucket counts — so that reports from many projects, collected
-over months, can be compared without re-reading each one. Audit writes it to the
-project's untracked working-artifact location (`tmp/project-scaffold-audit/` for
-the Starter convention) and changes nothing else; it stays untracked by default,
-since findings quote internal operating conventions. If the applied version is
+over months, can be compared without re-reading each one. Record the Project
+branch and full commit SHA separately in the body. Read-only audits resolve
+GitHub Standard refs to immutable commits via the API without fetch or checkout.
+Use the Project's untracked working-artifact location (`tmp/project-scaffold-audit/`
+under the Starter convention), request a private temporary file outside both
+trees, or return the full report inline without files. Default to chat when
+Project writes are forbidden. If the applied version is
 unavailable the header says `baseline: current-only`, meaning the origin of a
 difference cannot be established. Format:
 [report.md](../skills/project-scaffold-audit/references/report.md).
@@ -269,7 +281,8 @@ upstream. Maintainers of the `agent-skills` repository can then request:
 Use $project-scaffold-maintain to integrate only the Global Promote candidates
 from this audit report into the Built-in Starter. Reject technology-,
 organization-, and domain-specific candidates. Run gh skill publish --dry-run,
-then create a branch and PR. Do not merge or release.
+on a proposal branch. Show the sanitized PR draft and destination before
+requesting publication approval. Do not merge or release.
 ```
 
 ## Decision guide

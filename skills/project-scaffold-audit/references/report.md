@@ -5,19 +5,24 @@ collected over months, can be compared without re-reading each one.
 
 ## Where it goes
 
-Write the report to the project's own untracked working-artifact location — for
-the Built-in Starter convention, `tmp/project-scaffold-audit/`, named
-`<YYYY-MM-DD>-audit.md`. Follow the project's own convention when it differs.
+Use the [template](../assets/templates/audit-report.md) and [fictional example](../assets/examples/audit-report.md).
+Choose one destination before writing. Always summarize findings in the session.
 
-This is the one write audit may make. It does not change the project: the report
-is a deliverable for whoever owns the Org Standard, not project content. Keep it
-untracked unless the organization decides otherwise — audit findings quote
-internal operating conventions, which do not belong in a repository shared with
-a customer by default.
+- **Chat only** — return the full v1 report inline without creating any files.
+  Use this for no-write requests and by default when Project writes are barred.
+  Never redirect a chat-only request to a file.
+- **External temporary file** — when requested and permitted, use a private
+  location outside both Project and Standard. Verify the resolved directory,
+  permissions and any repository ignore rules. Reject symlink escapes, tracked
+  paths and shared or published locations. If unsafe, offer chat or ask for
+  another directory.
+- **Project artifact** — when permitted, the usual default is the Project's
+  untracked working-artifact location (`tmp/project-scaffold-audit/` under the
+  Starter convention). If absent or tracked, ask for another destination.
 
-If the project has no untracked working-artifact location, or the natural one is
-tracked, say so and ask where to write instead. Also report the findings in the
-session; the file is a record, not a substitute for the conversation.
+For either file option create only the report, named `<YYYY-MM-DD>-audit.md`
+with a unique suffix on collision. Never overwrite earlier reports. Return
+the actual path. Keep internal evidence private, untracked and unpublished.
 
 ## Header
 
@@ -69,12 +74,21 @@ was applied, so `appliedRef` does not name what actually landed: differences
 traceable to that are Needs-decision, not project drift. Note this next to any
 finding it touches.
 
+## Project snapshot
+
+In the body, record Project branch, full commit SHA and working-tree state
+using the [snapshot rules](analysis.md#project-snapshot-for-audit-only).
+Explain nulls and local changes. Never fill these fields from Standard
+`appliedRef` or `currentRef`. Older v1 reports without this section remain
+valid with unknown Project revision.
+
 ## Findings
 
 One row per finding:
 
 | Field | Content |
 | --- | --- |
+| ID | Stable within the report, e.g. `F01`. Use report identity plus ID across reports. |
 | Bucket | `Local` / `Promote` / `Remove-Migrate` / `Needs-decision` |
 | Change target | `Project`, `Org Standard`, or `none` |
 | Evidence | Exact file paths, and the rule or structure at issue |
@@ -100,3 +114,58 @@ Promote candidate**. That is a flag on the row, not a fifth bucket, and it is
   available migrations rather than as violations.
 - Conflicts between a project change and a current-standard change, explained
   before any recommendation.
+
+## Verify before handoff
+
+Keep the header fields and types unchanged. Recount each bucket once per row.
+Count Global Promote flags within Promote and count already-incorporated items
+separately. Check unique IDs and targets, list missing paths apart from inspected
+ones and name each path's scope source in the body. Record decisions and
+[handoff](handoff.md) outcomes outside the header. Omit empty optional prose.
+
+Before saving or sending, run [check_counts.py](../scripts/check_counts.py)
+locally with Python 3 (standard library only). Use the installed skill's
+absolute script path and pipe JSON directly to stdin, including for chat.
+Keep the input in memory. Use local aliases and IDs only, without paths,
+evidence or private names. Never upload the input or create scratch files.
+
+1. Include every report once under a distinct alias. Copy each detail row's
+   ID, exact bucket and Global flag in order into `rows`. List separately
+   incorporated IDs in `incorporated`. Use empty arrays for zero rows.
+   IDs must be unique across both lists within a report. Assign missing
+   legacy IDs in memory without rewriting the original.
+2. Copy all six proposed v1 `findings` fields verbatim and the proposed body
+   `subtotal` for each report. Supply the proposed session `summary` with the
+   same six fields summed across reports plus `total`, even for one report.
+   Subtotals and the combined total count only the four buckets.
+3. Run `python3 -I -B /absolute/path/to/project-scaffold-audit/scripts/check_counts.py`
+   with that input. For the [Fern example](../assets/examples/audit-report.md):
+
+```json
+{
+  "reports": {
+    "Fern": {
+      "rows": [["F01", "Promote", "yes"], ["F02", "Local", "no"]],
+      "incorporated": [],
+      "findings": {
+        "local": 1, "promote": 1, "removeMigrate": 0, "needsDecision": 0,
+        "globalPromoteCandidates": 1, "alreadyIncorporated": 0
+      },
+      "subtotal": 2
+    }
+  },
+  "summary": {
+    "local": 1, "promote": 1, "removeMigrate": 0, "needsDecision": 0,
+    "globalPromoteCandidates": 1, "alreadyIncorporated": 0, "total": 2
+  }
+}
+```
+
+4. On error, withhold final output. Compare the projection with every source
+   row, correct IDs, flags or counts at the source and rerun the whole batch.
+   If blocked, report the unverified status and reason. On success (exit 0),
+   use the returned counts for the headers, body subtotals and [session
+   summary](../assets/examples/result.md). Show each report and a combined
+   row for multiple reports. Check the final text against the verified values
+   and rerun after edits. The checker sees only the projection, so also
+   confirm no reports or rows were omitted or copied twice.
