@@ -17,7 +17,7 @@ items.
 
 ## Transfer a finding
 
-Pass the report location or approved excerpt, project and Standard identity,
+Pass the report location or approved excerpt, Project identity, branch and commit, Standard identity,
 applied/current refs and coverage limits, stable ID, bucket, target, evidence,
 smallest change, risks and decision status. Preserve IDs across plans and
 results. Assign and show IDs for legacy rows before requesting decisions.

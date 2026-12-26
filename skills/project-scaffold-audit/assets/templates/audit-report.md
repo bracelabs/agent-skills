@@ -28,8 +28,14 @@ findings:
 
 # Audit findings
 
-Use this report in chat for chat-only requests. Replace all header placeholders.
+Use the same report inline or at the chosen private file destination. Replace all header placeholders.
 Repeat rows with stable IDs. Omit empty optional sections.
+
+## Project snapshot
+
+- Branch: <Project branch or null and reason>
+- Commit SHA: <full Project HEAD SHA or null and reason>
+- Working tree: <in-scope changes, clean, unknown or not applicable>
 
 ## Comparison
 

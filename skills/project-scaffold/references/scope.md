@@ -95,7 +95,10 @@ available. Never infer a replacement source from a broken connection.
 | Marker absent or unreadable | — | current standard | baseline "current"; origin of a difference cannot be established |
 
 Reaching the source: a local `scaffoldSource` is the standard directory itself. A
-remote is read from a local clone of that remote if one exists — `git fetch` it
+remote in a read-only audit follows the
+[read-only procedure](../../project-scaffold-audit/references/analysis.md#read-only-audit)
+instead of the clone, fetch and cache instructions here. For other runs,
+use a local clone of that remote if one exists — `git fetch` it
 first — else from a fresh clone under
 `$PROJECT_SCAFFOLD_HOME/.cache/<sanitized-remote>/`.
 

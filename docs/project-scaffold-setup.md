@@ -251,10 +251,13 @@ without a new Promote proposal.
 The report is the deliverable. It carries a fixed header — both baseline
 identities, whether the applied ref was exact, the inspected scope, coverage
 limits, and per-bucket counts — so that reports from many projects, collected
-over months, can be compared without re-reading each one. For chat-only requests return the same header and findings inline. Otherwise audit writes it to the
-project's untracked working-artifact location (`tmp/project-scaffold-audit/` for
-the Starter convention) and changes nothing else; it stays untracked by default,
-since findings quote internal operating conventions. If the applied version is
+over months, can be compared without re-reading each one. Record the Project
+branch and full commit SHA separately in the body. Read-only audits resolve
+GitHub Standard refs to immutable commits via the API without fetch or checkout.
+Use the Project's untracked working-artifact location (`tmp/project-scaffold-audit/`
+under the Starter convention), request a private temporary file outside both
+trees, or return the full report inline without files. Default to chat when
+Project writes are forbidden. If the applied version is
 unavailable the header says `baseline: current-only`, meaning the origin of a
 difference cannot be established. Format:
 [report.md](../skills/project-scaffold-audit/references/report.md).

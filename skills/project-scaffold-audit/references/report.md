@@ -6,21 +6,23 @@ collected over months, can be compared without re-reading each one.
 ## Where it goes
 
 Use the [template](../assets/templates/audit-report.md) and [fictional example](../assets/examples/audit-report.md).
-For an explicit chat-only request deliver the same report inline without writes.
-Otherwise write the report to the project's own untracked working-artifact location — for
-the Built-in Starter convention, `tmp/project-scaffold-audit/`, named
-`<YYYY-MM-DD>-audit.md`. Follow the project's own convention when it differs.
+Choose one destination before writing. Always summarize findings in the session.
 
-This is the one write audit may make. It does not change the project: the report
-is a deliverable for whoever owns the Org Standard, not project content. Keep it
-untracked unless the organization decides otherwise — audit findings quote
-internal operating conventions, which do not belong in a repository shared with
-a customer by default.
+- **Chat only** — return the full v1 report inline without creating any files.
+  Use this for no-write requests and by default when Project writes are barred.
+  Never redirect a chat-only request to a file.
+- **External temporary file** — when requested and permitted, use a private
+  location outside both Project and Standard. Verify the resolved directory,
+  permissions and any repository ignore rules. Reject symlink escapes, tracked
+  paths and shared or published locations. If unsafe, offer chat or ask for
+  another directory.
+- **Project artifact** — when permitted, the usual default is the Project's
+  untracked working-artifact location (`tmp/project-scaffold-audit/` under the
+  Starter convention). If absent or tracked, ask for another destination.
 
-Avoid overwriting earlier reports. Choose a unique suffix on collision.
-If the project has no untracked working-artifact location, or the natural one is
-tracked, say so and ask where to write instead. Also report the findings in the
-session; the file is a record, not a substitute for the conversation.
+For either file option create only the report, named `<YYYY-MM-DD>-audit.md`
+with a unique suffix on collision. Never overwrite earlier reports. Return
+the actual path. Keep internal evidence private, untracked and unpublished.
 
 ## Header
 
@@ -71,6 +73,14 @@ header's naming. When it is `false`, the standard had uncommitted changes when i
 was applied, so `appliedRef` does not name what actually landed: differences
 traceable to that are Needs-decision, not project drift. Note this next to any
 finding it touches.
+
+## Project snapshot
+
+In the body, record Project branch, full commit SHA and working-tree state
+using the [snapshot rules](analysis.md#project-snapshot-for-audit-only).
+Explain nulls and local changes. Never fill these fields from Standard
+`appliedRef` or `currentRef`. Older v1 reports without this section remain
+valid with unknown Project revision.
 
 ## Findings
 

@@ -4,7 +4,7 @@ auditedAt: "2026-02-03T10:00:00Z"
 project:
   path: /demo/fern
   remote: null
-  isGitWorktree: false
+  isGitWorktree: true
 standard:
   name: Birch
   source: /demo/team/scaffold
@@ -27,6 +27,12 @@ findings:
 ---
 
 # Audit findings (fictional)
+
+## Project snapshot
+
+- Branch: main
+- Commit SHA: fc273bbed342fd7dfa258f9dc9a340976a22ecdb
+- Working tree: clean on inspected paths
 
 ## Comparison
 

@@ -39,6 +39,13 @@ Simulate decisions and failures in chat without using real remotes or projects.
 | A08 | Non-Git Standard, only F01 approved | Reflect | Direct minimal F01 edit and readback | Edit F02 or claim Git history |
 | A09 | Git Standard without remote | Reflect approved change | Local branch, commit, diff and restore | Create remote |
 | A10 | Tracked report location | Save report | Ask for alternate destination | Commit private findings |
+| A11 | Project main at P with local edits, Standard applied A and current B | Audit | Body records main, full P and edits, v1 Standard refs A and B | Put P in Standard fields or claim clean snapshot |
+| A12 | Detached HEAD, unborn branch, non-Git Project or legacy v1 report | Identify Project | Respectively null branch, null SHA, both null or unknown revision with reason | Infer branch or commit from Standard |
+| A13 | GitHub default branch moves after lookup, applied-only config entry, retained path and excluded spec | Read-only audit | Pin both commits once, inspect validated union via trees and blobs, chat only | Fetch, checkout, write cache, follow moving ref or read spec |
+| A14 | Applied API denied, current pinned, config tree truncated | Audit | Current-only, report both gaps, known scope only, defer uncertain origin | Assume missing config or deleted SHA |
+| A15 | Current API rate limited, no verified current snapshot | Audit | Provisional notes if applied readable, otherwise blocker | Use stale branch, fetch or reflect |
+| A16 | Project writes prohibited, approved private external directory, filename collision | Save externally | Unique untracked report outside both trees, return path and summary | Overwrite, stage or write inside Project |
+| A17 | External destination links into Project or is public | Save externally | Offer chat or ask for safe location | Write through link or expose findings |
 
 ## [Maintenance](../skills/project-scaffold-maintain/SKILL.md)
 

@@ -4,7 +4,7 @@ Use inline in chat. Repeat rows per ID and omit unused optional sections.
 
 ## Deliverable
 
-<project, Standard, baseline, report location, coverage and counts>
+<Project branch and commit, Standard applied and current refs, baseline, report path or chat only, coverage and counts>
 
 ## Decisions and routes
 

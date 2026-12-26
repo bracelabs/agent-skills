@@ -2,7 +2,9 @@
 
 ## Deliverable
 
-Fern vs Birch, current-only, timestamp history unavailable. Inline report dated 2026-02-03. One Local and one Promote including one Global Promote flag. Other counts zero.
+Fern on main at `fc273bbed342fd7dfa258f9dc9a340976a22ecdb`.
+Birch applied 2026-02-01T12:00:00Z, current 2026-02-03T09:00:00Z.
+Current-only, timestamp history unavailable. Inline report dated 2026-02-03. One Local and one Promote including one Global Promote flag. Other counts zero.
 
 ## Decisions and routes
 

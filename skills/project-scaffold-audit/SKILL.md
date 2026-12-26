@@ -12,7 +12,9 @@ maintenance belong to their respective skills.
 
 ## Inputs and outputs
 
-Identify the Project, marker, Standard and requested current ref. Deliver a
+Identify the Project snapshot, marker, Standard and requested current ref.
+Choose delivery before scanning (Project artifact, private external temporary
+file or chat only). For a read-only Project default to chat. Deliver a
 [v1 report](assets/templates/audit-report.md) and session summary. For reflection
 include the [result](assets/templates/result.md). See the [example](assets/examples/audit-report.md).
 
@@ -21,9 +23,11 @@ include the [result](assets/templates/result.md). See the [example](assets/examp
 1. Require the sibling [scope contract](../project-scaffold/references/scope.md)
    before scanning. If missing, stop and suggest
    `gh skill install bracelabs/agent-skills project-scaffold`.
-2. Follow [analysis](references/analysis.md) to resolve applied and current
-   versions, assemble permitted paths and compare. Resolve ambiguous identity
-   first. If current is unavailable, keep findings provisional and reflect nothing.
+2. Follow [analysis](references/analysis.md) to record the Project branch and
+   commit separately from applied and current Standard versions. In read-only
+   audits pin GitHub refs via the API without fetch or checkout. Compare only
+   permitted paths. Resolve ambiguous identity first. If current is unavailable,
+   keep findings provisional and reflect nothing.
 3. Use [report rules](references/report.md) for storage, counts and evidence.
    Assign each finding one ID, bucket (Local, Promote, Remove-Migrate or
    Needs-decision) and target. Flag Global Promote candidates within Promote.

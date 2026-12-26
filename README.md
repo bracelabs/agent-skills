@@ -92,8 +92,11 @@ Each audit:
    - `Needs-decision` — not enough evidence to decide.
 3. Write a report with a fixed header — both baselines, the inspected scope,
    coverage limits, and per-bucket counts — so reports from many projects stay
-   comparable. By default it goes to the project's untracked working-artifact
-   location. Request chat-only delivery to avoid writing a report.
+   comparable. The body records the Project branch and commit separately.
+   Use the Project's untracked artifact directory, request a private temporary
+   file outside both repositories, or choose chat only. Read-only audits pin
+   GitHub Standard refs via the API without fetching or switching branches.
+   If Project writes are barred, delivery defaults to chat.
 4. Identify each proposal's change target. Reflect only approved Org Standard
    changes there: a branch and commit for Git-managed standards, followed by a
    PR when a supported remote is configured and publication approved; otherwise a local diff report.
