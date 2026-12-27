@@ -6,7 +6,6 @@ Agent skills published for install with [`gh skill`](https://cli.github.com/manu
 
 | Skill | Purpose |
 | --- | --- |
-| `dev-team` | Run a development task as a task-scoped team: the session's selected model is Task Owner and delegates bounded implementation, investigation, QA, review, and consultation to same-CLI subagents. Reaches for an [agmsg](https://github.com/fujibee/agmsg) cross-CLI peer only to borrow a model the other CLI has. Startable from Claude Code or Codex. |
 | `project-scaffold` | Create an Org Standard and apply it to projects. Supports starting from the Built-in Starter, bootstrapping from existing projects/docs, or using an existing Org Standard. Install together with `project-scaffold-audit`. |
 | `project-scaffold-audit` | Diff a project against its Org Standard and classify each difference as `Local` / `Promote` / `Remove-Migrate` / `Needs-decision`. After review, reflect approved changes into the Org Standard. Install together with `project-scaffold`. |
 | `project-scaffold-maintain` | For maintainers of this repo: review the improvements an audit marked `Global Promote` and open a PR folding them into the Built-in Starter. |
